@@ -1,0 +1,254 @@
+# NovaCart — E-Commerce Project Summary
+
+## Overview
+
+**NovaCart** is a modern, frontend-only e-commerce storefront built with **Next.js 16.2.1**, **React 19**, **TypeScript 5**, and **Tailwind CSS 4**. It uses the App Router architecture with a mix of server components and client components. There is **no backend, no database, and no authentication** — all data is hardcoded and the cart persists via `localStorage`.
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | Next.js (App Router) | 16.2.1 |
+| UI Library | React | 19.2.4 |
+| Language | TypeScript | ^5 |
+| Styling | Tailwind CSS | ^4 |
+| PostCSS | @tailwindcss/postcss | ^4 |
+| Fonts | Geist Sans & Geist Mono (Google Fonts) | — |
+| Linting | ESLint + eslint-config-next | ^9 / 16.2.1 |
+| Images | Unsplash (remote, via `next/image`) | — |
+
+> [!NOTE]
+> There are **zero** additional runtime dependencies beyond `next`, `react`, and `react-dom`. No state management libraries, no API clients, no icon packs.
+
+---
+
+## Project Structure
+
+```
+d:\Codes\ecommerce\
+├── app/                      # Next.js App Router pages
+│   ├── layout.tsx            # Root layout (Header + Footer + CartProvider)
+│   ├── page.tsx              # Home page
+│   ├── globals.css           # Global styles + Tailwind theme tokens
+│   ├── not-found.tsx         # Custom 404 page
+│   ├── about/page.tsx        # Static about page
+│   ├── cart/page.tsx         # Shopping cart page
+│   ├── checkout/page.tsx     # Checkout + order placement page
+│   ├── contact/page.tsx      # Static contact page
+│   ├── products/page.tsx     # Product listing with filters
+│   └── products/[slug]/page.tsx  # Individual product detail page
+├── components/               # Reusable React components
+│   ├── CartProvider.tsx      # Cart state management (Context + localStorage)
+│   ├── Header.tsx            # Navigation header with cart badge
+│   ├── Footer.tsx            # Site footer
+│   ├── ProductCard.tsx       # Product card (used in grids)
+│   └── AddToCartButton.tsx   # "Add to cart" button (client component)
+├── lib/                      # Data & type definitions
+│   ├── products.ts           # Hardcoded product catalog (6 items)
+│   └── types.ts              # TypeScript types (Product, CartItem)
+├── public/                   # Static assets (SVGs only)
+├── next.config.ts            # Unsplash image domain allowlist
+├── tsconfig.json             # TypeScript config with @/* path alias
+├── package.json              # Project metadata & scripts
+└── eslint.config.mjs         # ESLint configuration
+```
+
+---
+
+## Pages & Routes (7 total)
+
+### `/` — Home Page
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/page.tsx)
+- **Type**: Server Component
+- **Sections**:
+  1. **Hero banner** — gradient (`sky-500 → indigo-500`), headline "Stylish essentials for every day", Shop Now CTA linking to `/products`
+  2. **Categories strip** — renders all 5 categories ("All", "Footwear", "Accessories", "Bags", "Electronics") as pill-shaped links
+  3. **Featured Products** — shows the first 6 products in a responsive grid (1/2/3 columns), with a "View all" link
+
+### `/products` — Product Listing
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/products/page.tsx)
+- **Type**: Async Server Component (reads `searchParams`)
+- **Features**:
+  - **Text search** — filters by name, description, and category (case-insensitive substring match)
+  - **Category filter** — preserved via hidden input when applying other filters
+  - **Price range** — min/max number inputs
+  - **Sorting** — Featured (default), Price Low→High, Price High→Low, Highest Rated
+  - **Empty state** — "No products match" with "Clear filters" button
+- **Filter mechanism**: Uses native HTML `<form>` submission → generates URL search params → server re-renders with filtered data
+
+### `/products/[slug]` — Product Detail
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/products/%5Bslug%5D/page.tsx)
+- **Type**: Async Server Component with [generateStaticParams()](file:///d:/Codes/ecommerce/app/products/%5Bslug%5D/page.tsx#11-14)
+- **Features**:
+  - Full-size product image, category badge, name, description, rating, stock count, price
+  - **Add to Cart** button (client component)
+  - **Related Products** — up to 3 products from the same category (excluding current)
+  - Calls `notFound()` for invalid slugs
+
+### `/cart` — Shopping Cart
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/cart/page.tsx)
+- **Type**: Client Component (`"use client"`)
+- **Features**:
+  - Lists all cart items with thumbnail, name, price
+  - **Quantity controls**: `+` / `-` buttons (decrementing to 0 removes the item)
+  - **Remove** button per item
+  - **Order Summary** sidebar: subtotal, flat $10 shipping, and total
+  - "Proceed to checkout" button → links to `/checkout`
+  - **Empty state** with "Continue shopping" link
+
+### `/checkout` — Checkout & Order Placement
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/checkout/page.tsx)
+- **Type**: Client Component (`"use client"`)
+- **Features**:
+  - **Shipping form**: First name, Last name, Email, Address, City, ZIP (pattern-validated `[0-9]{4,10}`)
+  - **Payment form**: Card number (16 digits), Expiry (MM/YY), CVV (3-4 digits) — all pattern-validated
+  - **Order Summary** sidebar identical to cart page
+  - On submit: generates a fake order ID (`NV-{timestamp}`), clears the cart, and shows a success confirmation
+  - No actual payment processing — purely frontend simulation
+  - Empty cart guard preventing checkout
+
+### `/about` — About Page
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/about/page.tsx)
+- **Type**: Server Component
+- **Content**: Two static paragraphs describing NovaCart's mission and tech stack
+
+### `/contact` — Contact Page
+- **File**: [page.tsx](file:///d:/Codes/ecommerce/app/contact/page.tsx)
+- **Type**: Server Component
+- **Content**: Support email (`support@novacart.com`) and phone (`+1 (555) 012-3456`), 24/7 availability note
+
+### Custom 404
+- **File**: [not-found.tsx](file:///d:/Codes/ecommerce/app/not-found.tsx)
+- **Type**: Server Component
+- **Design**: Card-centered layout with "404" sky-blue badge, heading, description, and "Back to home" button
+
+---
+
+## Components (5 total)
+
+### [CartProvider](file:///d:/Codes/ecommerce/components/CartProvider.tsx#27-103) — Cart State Management
+- **File**: [CartProvider.tsx](file:///d:/Codes/ecommerce/components/CartProvider.tsx)
+- **Pattern**: React Context + `useState` + `useCallback` + `useMemo`
+- **Persistence**: `localStorage` with key `"novacart-items"`, synced via `useEffect`
+- **Exposed API** via [useCart()](file:///d:/Codes/ecommerce/components/CartProvider.tsx#104-111) hook:
+  - `items: CartItem[]` — current cart items
+  - `totalItems: number` — sum of all quantities
+  - `subtotal: number` — sum of `price × quantity`
+  - `addToCart(product, quantity?)` — adds or increments quantity
+  - `removeFromCart(productId)` — removes item entirely
+  - `updateQuantity(productId, quantity)` — sets exact quantity (removes if ≤ 0)
+  - `clearCart()` — empties the cart
+- **SSR safety**: Guards `window.localStorage` access with `typeof window === "undefined"` check
+
+### [Header](file:///d:/Codes/ecommerce/components/Header.tsx#6-39) — Navigation Bar
+- **File**: [Header.tsx](file:///d:/Codes/ecommerce/components/Header.tsx)
+- **Type**: Client Component (uses [useCart()](file:///d:/Codes/ecommerce/components/CartProvider.tsx#104-111))
+- **Elements**: NovaCart logo/link, desktop nav (Home, Products, About, Contact — hidden on mobile), Cart button with live item count badge
+- **Responsive**: Nav links hidden below [md](file:///d:/Codes/ecommerce/AGENTS.md) breakpoint
+
+### [Footer](file:///d:/Codes/ecommerce/components/Footer.tsx#1-11) — Site Footer
+- **File**: [Footer.tsx](file:///d:/Codes/ecommerce/components/Footer.tsx)
+- **Type**: Server Component
+- **Content**: Copyright with dynamic year, tagline ("Secure checkout • Fast shipping • 24/7 support")
+
+### [ProductCard](file:///d:/Codes/ecommerce/components/ProductCard.tsx#6-37) — Product Display Card
+- **File**: [ProductCard.tsx](file:///d:/Codes/ecommerce/components/ProductCard.tsx)
+- **Type**: Server Component (wraps a client [AddToCartButton](file:///d:/Codes/ecommerce/components/AddToCartButton.tsx#6-18))
+- **Elements**: Clickable image (links to `/products/{slug}`), category badge, name, rating, description, price, and Add to Cart button
+- **Image**: Uses `next/image` with `fill` layout and responsive `sizes`
+
+### [AddToCartButton](file:///d:/Codes/ecommerce/components/AddToCartButton.tsx#6-18) — Cart Action Button
+- **File**: [AddToCartButton.tsx](file:///d:/Codes/ecommerce/components/AddToCartButton.tsx)
+- **Type**: Client Component (`"use client"`)
+- **Behavior**: Calls `addToCart(product)` with quantity 1 on click
+
+---
+
+## Data Layer
+
+### Product Type
+- **File**: [types.ts](file:///d:/Codes/ecommerce/lib/types.ts)
+
+```typescript
+Product = {
+  id: number, slug: string, name: string,
+  category: "Footwear" | "Accessories" | "Bags" | "Electronics",
+  description: string, price: number, rating: number,
+  image: string, stock: number
+}
+
+CartItem = {
+  productId: number, name: string, price: number,
+  image: string, quantity: number
+}
+```
+
+### Product Catalog (6 items)
+- **File**: [products.ts](file:///d:/Codes/ecommerce/lib/products.ts)
+
+| # | Name | Category | Price | Rating | Stock |
+|---|---|---|---|---|---|
+| 1 | Minimal Sneaker | Footwear | $79 | 4.8 | 24 |
+| 2 | Classic Watch | Accessories | $129 | 4.6 | 15 |
+| 3 | Travel Backpack | Bags | $99 | 4.7 | 18 |
+| 4 | Wireless Headphones | Electronics | $159 | 4.9 | 10 |
+| 5 | Urban Sling Bag | Bags | $69 | 4.4 | 30 |
+| 6 | Retro Sunglasses | Accessories | $49 | 4.5 | 40 |
+
+- All images sourced from **Unsplash** (remote URLs)
+- Exports: `products` array, `categories` tuple, [getProductBySlug()](file:///d:/Codes/ecommerce/lib/products.ts#80-83) helper
+
+---
+
+## Styling & Design
+
+- **Tailwind CSS 4** via `@import "tailwindcss"` with `@theme inline` for custom tokens
+- **Color scheme**: Light mode (`#ffffff` bg / `#171717` fg), dark mode support via `prefers-color-scheme` (`#0a0a0a` bg / `#ededed` fg)
+- **Accent colors**: `sky-500/600` for CTAs, `indigo-500` for gradients, `emerald` for success states, `rose-600` for destructive actions
+- **Typography**: Geist Sans (body) and Geist Mono (code) loaded via `next/font/google`
+- **Design language**: Rounded corners (`rounded-2xl`), subtle borders (`border-slate-200`), white card backgrounds, soft shadows (`shadow-sm`)
+- **Responsive**: Mobile-first with `sm:`, `md:`, `lg:` breakpoints; grid layouts shift from 1 → 2 → 3 columns
+
+---
+
+## Configuration
+
+### [next.config.ts](file:///d:/Codes/ecommerce/next.config.ts)
+- Allows remote images from `images.unsplash.com`
+
+### [tsconfig.json](file:///d:/Codes/ecommerce/tsconfig.json)
+- Target: ES2017
+- Module resolution: `bundler`
+- Strict mode enabled
+- Path alias: `@/*` → `./*`
+
+### Scripts
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | Run ESLint |
+
+---
+
+## What's Notably Missing
+
+> [!IMPORTANT]
+> This is a **frontend-only prototype**. The following features are absent:
+
+- **Backend / API** — No server endpoints, no database
+- **Authentication** — No login, signup, or user accounts
+- **Real payment processing** — Checkout is simulated (fake order IDs)
+- **Order history / persistence** — Orders aren't saved anywhere
+- **Mobile menu** — Navigation links are hidden on mobile with no hamburger menu
+- **Image optimization** — All images are external Unsplash URLs (no local assets)
+- **Search by URL** — No debounced/live search; filters use native form submission
+- **Quantity selector on product detail** — Only adds 1 at a time
+- **Stock validation** — No check that cart quantity doesn't exceed `product.stock`
+- **Loading/error states** — No suspense boundaries, loading skeletons, or error boundaries
+- **Tests** — No unit tests, integration tests, or E2E tests exist
+- **SEO** — Only basic title/description metadata in the root layout
+- **Animations** — No transitions or micro-animations
