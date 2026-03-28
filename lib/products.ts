@@ -1,82 +1,377 @@
 import { Product } from "@/lib/types";
 
-export const products: Product[] = [
+export const defaultProducts: Product[] = [
   {
-    id: 1,
+    id: "p1",
     slug: "minimal-sneaker",
     name: "Minimal Sneaker",
     category: "Footwear",
-    description: "Breathable everyday sneaker with lightweight cushioning.",
+    description:
+      "Breathable everyday sneaker with lightweight cushioning and a sleek minimal design. Perfect for urban commutes and casual outings.",
     price: 79,
+    originalPrice: 99,
     rating: 4.8,
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 234,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 24,
+    features: ["Breathable mesh upper", "Lightweight EVA sole", "Memory foam insole", "Non-slip grip"],
+    badge: "Sale",
   },
   {
-    id: 2,
+    id: "p2",
     slug: "classic-watch",
     name: "Classic Watch",
     category: "Accessories",
-    description: "Stainless steel watch with timeless dial and leather strap.",
+    description:
+      "Stainless steel watch with a timeless dial and genuine leather strap. Water-resistant to 50m.",
     price: 129,
     rating: 4.6,
-    image:
-      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 187,
+    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 15,
+    features: ["Stainless steel case", "Genuine leather strap", "Water-resistant 50m", "Japanese movement"],
   },
   {
-    id: 3,
+    id: "p3",
     slug: "travel-backpack",
     name: "Travel Backpack",
     category: "Bags",
-    description: "Spacious water-resistant backpack with laptop compartment.",
+    description:
+      "Spacious water-resistant backpack with dedicated laptop compartment and ergonomic design for all-day comfort.",
     price: 99,
     rating: 4.7,
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 312,
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 18,
+    features: ["Water-resistant fabric", "15\" laptop compartment", "Padded straps", "USB charging port"],
+    badge: "Popular",
   },
   {
-    id: 4,
+    id: "p4",
     slug: "wireless-headphones",
     name: "Wireless Headphones",
     category: "Electronics",
-    description: "Active noise cancellation and all-day battery life.",
+    description:
+      "Premium active noise cancellation headphones with 40-hour battery life and studio-quality sound.",
     price: 159,
+    originalPrice: 199,
     rating: 4.9,
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 528,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 10,
+    features: ["Active noise cancellation", "40h battery life", "Bluetooth 5.3", "Hi-Res Audio certified"],
+    badge: "Best Seller",
   },
   {
-    id: 5,
+    id: "p5",
     slug: "urban-sling-bag",
     name: "Urban Sling Bag",
     category: "Bags",
-    description: "Compact sling bag built for daily commutes and travel.",
+    description:
+      "Compact crossbody sling bag with anti-theft design, built for daily commutes and weekend travel.",
     price: 69,
     rating: 4.4,
-    image:
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 156,
+    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 30,
+    features: ["Anti-theft pocket", "Water-resistant nylon", "Adjustable strap", "Multiple compartments"],
   },
   {
-    id: 6,
+    id: "p6",
     slug: "retro-sunglasses",
     name: "Retro Sunglasses",
     category: "Accessories",
-    description: "UV-protected lenses with a modern retro frame.",
+    description:
+      "UV400-protected polarized lenses with a modern retro acetate frame. Lightweight and comfortable.",
     price: 49,
     rating: 4.5,
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=80",
+    reviewCount: 203,
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
+    ],
     stock: 40,
+    features: ["UV400 protection", "Polarized lenses", "Acetate frame", "Scratch-resistant coating"],
+  },
+  {
+    id: "p7",
+    slug: "running-shoes-pro",
+    name: "Running Shoes Pro",
+    category: "Footwear",
+    description:
+      "High-performance running shoes with carbon fiber plate and responsive foam for marathon-ready speed.",
+    price: 149,
+    originalPrice: 179,
+    rating: 4.7,
+    reviewCount: 421,
+    image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 12,
+    features: ["Carbon fiber plate", "Responsive ZoomX foam", "Breathable Flyknit", "Lightweight 198g"],
+    badge: "New",
+  },
+  {
+    id: "p8",
+    slug: "smart-fitness-band",
+    name: "Smart Fitness Band",
+    category: "Electronics",
+    description:
+      "Advanced fitness tracker with heart rate monitoring, SpO2, sleep tracking, and 14-day battery life.",
+    price: 89,
+    rating: 4.3,
+    reviewCount: 367,
+    image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 35,
+    features: ["Heart rate monitor", "SpO2 tracking", "14-day battery", "5ATM water resistance"],
+  },
+  {
+    id: "p9",
+    slug: "leather-wallet",
+    name: "Leather Wallet",
+    category: "Accessories",
+    description:
+      "Handcrafted genuine leather bifold wallet with RFID blocking and slim profile design.",
+    price: 59,
+    rating: 4.6,
+    reviewCount: 178,
+    image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 45,
+    features: ["Genuine leather", "RFID blocking", "8 card slots", "Slim profile"],
+  },
+  {
+    id: "p10",
+    slug: "bluetooth-speaker",
+    name: "Bluetooth Speaker",
+    category: "Electronics",
+    description:
+      "Portable waterproof Bluetooth speaker with 360° surround sound and 24-hour playtime.",
+    price: 79,
+    originalPrice: 99,
+    rating: 4.5,
+    reviewCount: 289,
+    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 20,
+    features: ["IPX7 waterproof", "360° sound", "24h battery", "Bluetooth 5.0"],
+    badge: "Sale",
+  },
+  {
+    id: "p11",
+    slug: "canvas-tote-bag",
+    name: "Canvas Tote Bag",
+    category: "Bags",
+    description:
+      "Eco-friendly heavy-duty canvas tote with zippered closure and interior pockets. Perfect for everyday use.",
+    price: 39,
+    rating: 4.2,
+    reviewCount: 134,
+    image: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 50,
+    features: ["Heavy-duty canvas", "Zippered closure", "Interior pockets", "Eco-friendly material"],
+  },
+  {
+    id: "p12",
+    slug: "aviator-sunglasses",
+    name: "Aviator Sunglasses",
+    category: "Accessories",
+    description:
+      "Classic aviator design with gradient lenses and lightweight titanium frame. Timeless style.",
+    price: 69,
+    rating: 4.4,
+    reviewCount: 198,
+    image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 28,
+    features: ["UV400 protection", "Gradient lenses", "Titanium frame", "Spring hinges"],
+  },
+  {
+    id: "p13",
+    slug: "hiking-boots",
+    name: "Hiking Boots",
+    category: "Footwear",
+    description:
+      "Rugged waterproof hiking boots with Vibram outsole and ankle support for all-terrain adventures.",
+    price: 189,
+    rating: 4.8,
+    reviewCount: 276,
+    image: "https://images.unsplash.com/photo-1520219306100-ec4afeeefe58?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1520219306100-ec4afeeefe58?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 8,
+    features: ["Waterproof Gore-Tex", "Vibram outsole", "Ankle support", "EVA midsole"],
+    badge: "Premium",
+  },
+  {
+    id: "p14",
+    slug: "wireless-earbuds",
+    name: "Wireless Earbuds",
+    category: "Electronics",
+    description:
+      "True wireless earbuds with spatial audio, adaptive EQ, and 30-hour total battery with charging case.",
+    price: 119,
+    rating: 4.6,
+    reviewCount: 445,
+    image: "https://images.unsplash.com/photo-1590658268037-6bf12f032f55?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1590658268037-6bf12f032f55?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 22,
+    features: ["Spatial audio", "Adaptive EQ", "30h total battery", "IPX4 sweat-resistant"],
+  },
+  {
+    id: "p15",
+    slug: "weekender-duffle",
+    name: "Weekender Duffle",
+    category: "Bags",
+    description:
+      "Premium leather and canvas weekender bag with shoe compartment and padded laptop sleeve.",
+    price: 139,
+    rating: 4.7,
+    reviewCount: 167,
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 11,
+    features: ["Leather & canvas", "Shoe compartment", "Padded laptop sleeve", "Detachable strap"],
+    badge: "New",
+  },
+  {
+    id: "p16",
+    slug: "casual-loafers",
+    name: "Casual Loafers",
+    category: "Footwear",
+    description:
+      "Slip-on suede loafers with memory foam insole and flexible construction for all-day comfort.",
+    price: 89,
+    rating: 4.3,
+    reviewCount: 145,
+    image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 19,
+    features: ["Genuine suede", "Memory foam insole", "Flex construction", "Slip-on design"],
+  },
+  {
+    id: "p17",
+    slug: "smart-watch-ultra",
+    name: "Smart Watch Ultra",
+    category: "Electronics",
+    description:
+      "Premium smartwatch with titanium case, always-on AMOLED display, and 7-day battery life.",
+    price: 299,
+    originalPrice: 349,
+    rating: 4.8,
+    reviewCount: 523,
+    image: "https://images.unsplash.com/photo-1546868871-af0de0ae72be?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1546868871-af0de0ae72be?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 6,
+    features: ["Titanium case", "Always-on AMOLED", "7-day battery", "100+ sport modes"],
+    badge: "Premium",
+  },
+  {
+    id: "p18",
+    slug: "gold-chain-bracelet",
+    name: "Gold Chain Bracelet",
+    category: "Accessories",
+    description:
+      "14K gold-plated stainless steel chain bracelet with adjustable clasp. Tarnish-resistant and hypoallergenic.",
+    price: 45,
+    rating: 4.4,
+    reviewCount: 112,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 55,
+    features: ["14K gold plated", "Stainless steel", "Adjustable clasp", "Hypoallergenic"],
+  },
+  {
+    id: "p19",
+    slug: "laptop-sleeve",
+    name: "Laptop Sleeve",
+    category: "Bags",
+    description:
+      'Premium neoprene laptop sleeve with water-resistant zipper and accessory pocket. Fits 13-15" laptops.',
+    price: 35,
+    rating: 4.5,
+    reviewCount: 234,
+    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 42,
+    features: ["Premium neoprene", "Water-resistant zipper", "Accessory pocket", "Fits 13-15\""],
+  },
+  {
+    id: "p20",
+    slug: "noise-cancelling-buds",
+    name: "Noise Cancelling Buds",
+    category: "Electronics",
+    description:
+      "Premium noise cancelling earbuds with Hi-Fi sound, transparency mode, and wireless charging case.",
+    price: 199,
+    originalPrice: 249,
+    rating: 4.7,
+    reviewCount: 389,
+    image: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=800&q=80",
+    ],
+    stock: 14,
+    features: ["Active noise cancelling", "Hi-Fi sound", "Transparency mode", "Wireless charging"],
+    badge: "Sale",
   },
 ];
 
-export const categories = ["All", "Footwear", "Accessories", "Bags", "Electronics"] as const;
+export const categories = [
+  "All",
+  "Footwear",
+  "Accessories",
+  "Bags",
+  "Electronics",
+] as const;
 
-export function getProductBySlug(slug: string) {
-  return products.find((product) => product.slug === slug);
+export function getProductBySlug(slug: string, productList?: Product[]) {
+  const list = productList ?? defaultProducts;
+  return list.find((product) => product.slug === slug);
 }
